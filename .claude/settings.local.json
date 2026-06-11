@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python rinde_gastos.py)",
+      "Bash(start \"\" \"C:\\\\Users\\\\SERVICIOS\\\\Desktop\\\\todos los proyectos\\\\CENTRALIZACION\\\\RindeGastos_20260514.xlsx\")",
+      "Read(//c/Users/SERVICIOS/AppData/Roaming/Claude/local-agent-mode-sessions/skills-plugin/e05f8e30-f5b8-4397-b0fc-28aa9bfca828/ea016d42-55de-48da-b1de-13dfd7240665/skills/xlsx/**)",
+      "Bash(python -c ' *)",
+      "Bash(python -c \"import subprocess,time; subprocess.run\\(['taskkill','/F','/IM','EXCEL.EXE'],capture_output=True\\); time.sleep\\(2\\)\")",
+      "Bash(docker --version)",
+      "Bash(docker-compose --version)",
+      "Bash(docker compose *)",
+      "PowerShell(docker --version)",
+      "PowerShell(docker compose version)",
+      "PowerShell($token = \\(Invoke-WebRequest -Uri \"http://localhost:8000/api/v1/auth/login\" -Method POST -Body '{\"email\":\"admin@softland.cl\",\"password\":\"Admin2025!\"}' -ContentType \"application/json\" -UseBasicParsing\\).Content | ConvertFrom-Json | Select-Object -ExpandProperty access_token; try { $r = Invoke-WebRequest -Uri \"http://localhost:8000/api/v1/dashboard\" -Headers @{Authorization=\"Bearer $token\"} -UseBasicParsing -TimeoutSec 5; \"OK: $\\($r.Content.Substring\\(0,80\\)\\)\" } catch { \"ERROR dashboard: $\\($_.Exception.Message\\)\" }; try { $r2 = Invoke-WebRequest -Uri \"http://localhost:8000/api/v1/sessions\" -Headers @{Authorization=\"Bearer $token\"} -UseBasicParsing -TimeoutSec 5; \"Sessions OK: $\\($r2.Content.Substring\\(0,80\\)\\)\" } catch { \"ERROR sessions: $\\($_.Exception.Message\\)\" })",
+      "Bash(netstat -ano)",
+      "Bash(findstr \":8000\")",
+      "Bash(curl -s -X POST http://localhost:8000/api/v1/auth/login -H \"Content-Type: application/json\" -d \"{\\\\\"email\\\\\":\\\\\"admin@softland.cl\\\\\",\\\\\"password\\\\\":\\\\\"Admin2025!\\\\\"}\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('nature_breakdown:', len\\(d.get\\('nature_breakdown',[]\\)\\)\\); print\\('transitory_lines:', d.get\\('transitory_lines'\\)\\); print\\('expenses_without_cc:', d.get\\('expenses_without_cc'\\)\\); [print\\(' -', n['label'],':',n['count']\\) for n in d.get\\('nature_breakdown',[]\\)]\")",
+      "Bash(curl -s -H \"Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NTBmZDgzMy03MTg4LTQ0YzktODcwYS05MGZmNGU2OWMwOWEiLCJlbWFpbCI6ImFkbWluQHNvZnRsYW5kLmNsIiwicm9sZSI6ImFkbWluIiwiZXhwIjoxNzc4OTA0NDg5fQ.N08pJNIGKPvnkZCrrAyfCy0ekXjR2IzEtZZpIiRlXpA\" http://localhost:8000/api/v1/dashboard/stats)",
+      "Bash(python3.12 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('nature_breakdown:', len\\(d.get\\('nature_breakdown',[]\\)\\)\\); print\\('transitory_lines:', d.get\\('transitory_lines'\\)\\); print\\('expenses_without_cc:', d.get\\('expenses_without_cc'\\)\\); [print\\(' -', n['label'],':',n['count']\\) for n in d.get\\('nature_breakdown',[]\\)]\")",
+      "Bash(curl -sv -H \"Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NTBmZDgzMy03MTg4LTQ0YzktODcwYS05MGZmNGU2OWMwOWEiLCJlbWFpbCI6ImFkbWluQHNvZnRsYW5kLmNsIiwicm9sZSI6ImFkbWluIiwiZXhwIjoxNzc4OTA0NDg5fQ.N08pJNIGKPvnkZCrrAyfCy0ekXjR2IzEtZZpIiRlXpA\" http://localhost:8000/api/v1/dashboard/stats)",
+      "Bash(tasklist /FI \"PID eq 22928\")",
+      "Bash(tasklist /FI \"PID eq 4796\")",
+      "PowerShell(Get-NetTCPConnection -LocalPort 8000 -State Listen | Select-Object LocalAddress, LocalPort, OwningProcess | ForEach-Object { $p = Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue; [PSCustomObject]@{PID=$_.OwningProcess; Name=$p.ProcessName; Port=$_.LocalPort} })",
+      "Bash(venv/Scripts/uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload)",
+      "Bash(curl -s http://localhost:8000/health)",
+      "Bash(kill -9 4796 22928 17140)",
+      "Bash(cat /tmp/uvicorn.log 2>/dev/null | tail -20)",
+      "Bash(cmd.exe /c \"taskkill /F /PID 4796\")",
+      "Bash(cmd.exe /c \"taskkill /F /PID 22928\")",
+      "Bash(venv/Scripts/python -c ' *)",
+      "Bash(venv/Scripts/uvicorn app.main:app --host 127.0.0.1 --port 8001)",
+      "Bash(python -c \"import pandas as pd; xl = pd.ExcelFile\\('C:/Users/SERVICIOS/Desktop/CENTRALIZA RENDICIONES - RINDEGASTOS - 2025.xlsx'\\); print\\(xl.sheet_names\\)\")",
+      "Bash(python generar_analisis.py)",
+      "Bash(python -c \"from app.services.softland_exporter import generate_softland_excel, generate_softland_csv, line_to_softland_row; print\\('OK'\\)\")",
+      "Bash(venv\\\\Scripts\\\\python -c \"from app.services.softland_exporter import generate_softland_excel, generate_softland_csv, line_to_softland_row; print\\('OK'\\)\")",
+      "mcp__Claude_in_Chrome__tabs_context_mcp"
+    ]
+  }
+}
